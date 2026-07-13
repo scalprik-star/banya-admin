@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Админ-панель | Банные веники</title>
+    
+    <!-- Фавикон -->
+    <link rel="icon" type="image/svg+xml" href="items/favicon.svg">
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
@@ -16,7 +20,9 @@
                 🌿 БЕРЁЗА <span>ВЕНИК</span>
                 <small>админ-панель</small>
             </div>
-            <button class="btn-refresh" id="refreshBtn">⟳ Обновить</button>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <button class="btn-refresh" id="refreshBtn">⟳ Обновить</button>
+            </div>
         </div>
     </header>
 
@@ -31,11 +37,11 @@
                 <span class="stat-label">Новые</span>
             </div>
             <div class="stat-card">
-                <span class="stat-number" id="inProgressOrders">0</span>
+                <span class="stat-number" id="workOrders">0</span>
                 <span class="stat-label">В работе</span>
             </div>
             <div class="stat-card">
-                <span class="stat-number" id="completedOrders">0</span>
+                <span class="stat-number" id="doneOrders">0</span>
                 <span class="stat-label">Выполнено</span>
             </div>
         </div>
@@ -46,19 +52,41 @@
             <div class="clients-header">
                 <h2>📋 Клиенты</h2>
                 <div class="filters">
+                    <select id="sortFilter">
+                        <option value="newest">🕒 Сначала новые</option>
+                        <option value="oldest">🕒 Сначала старые</option>
+                    </select>
                     <select id="statusFilter">
                         <option value="all">Все статусы</option>
                         <option value="Новый">Новый</option>
                         <option value="В работе">В работе</option>
+                        <option value="Заказ принят">Заказ принят</option>
+                        <option value="Заказ отменен">Заказ отменен</option>
+                        <option value="Отказ клиента">Отказ клиента</option>
                         <option value="Выполнен">Выполнен</option>
-                        <option value="Отменён">Отменён</option>
                     </select>
                     <input type="text" id="searchInput" placeholder="🔍 Поиск по имени или телефону...">
                 </div>
             </div>
-            <div id="clientsGrid" class="clients-grid">
-                <!-- Карточки будут загружены через JavaScript -->
-                <div class="loading">⏳ Загрузка клиентов...</div>
+
+            <!-- Таблица -->
+            <div class="table-wrapper">
+                <table class="clients-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Дата / Время</th>
+                            <th>Имя</th>
+                            <th>Телефон</th>
+                            <th>Статус</th>
+                            <th>Комментарий</th>
+                            <th>Действие</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clientsBody">
+                        <tr><td colspan="7" class="loading">⏳ Загрузка клиентов...</td></tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </section>
@@ -67,10 +95,10 @@
     <div id="modal" class="modal">
         <div class="modal-content">
             <span class="modal-close" id="modalClose">&times;</span>
-            <h2 id="modalTitle">Редактирование клиента</h2>
+            <h2 id="modalTitle">✏️ Редактирование клиента</h2>
             <form id="editForm">
                 <input type="hidden" id="editRowIndex">
-                
+
                 <div class="form-group">
                     <label>Имя</label>
                     <input type="text" id="editName" required>
@@ -89,8 +117,10 @@
                     <select id="editStatus">
                         <option value="Новый">Новый</option>
                         <option value="В работе">В работе</option>
+                        <option value="Заказ принят">Заказ принят</option>
+                        <option value="Заказ отменен">Заказ отменен</option>
+                        <option value="Отказ клиента">Отказ клиента</option>
                         <option value="Выполнен">Выполнен</option>
-                        <option value="Отменён">Отменён</option>
                     </select>
                 </div>
 
@@ -101,6 +131,8 @@
 
                 <div class="form-group" style="margin-top: 8px; font-size: 0.9rem; color: #666;">
                     <span>📅 Дата заявки: <span id="editDate">—</span></span>
+                    <br>
+                    <span>🔄 Статус обновлён: <span id="editStatusDate">—</span></span>
                 </div>
 
                 <button type="submit" class="btn-save">💾 Сохранить изменения</button>
