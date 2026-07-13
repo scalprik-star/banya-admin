@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель | Банные веники</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <div class="logo">
+                🌿 БЕРЁЗА <span>ВЕНИК</span>
+                <small>админ-панель</small>
+            </div>
+            <button class="btn-refresh" id="refreshBtn">⟳ Обновить</button>
+        </div>
+    </header>
+
+    <section class="stats">
+        <div class="container stats-grid">
+            <div class="stat-card">
+                <span class="stat-number" id="totalOrders">0</span>
+                <span class="stat-label">Всего заказов</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="newOrders">0</span>
+                <span class="stat-label">Новые</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="inProgressOrders">0</span>
+                <span class="stat-label">В работе</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="completedOrders">0</span>
+                <span class="stat-label">Выполнено</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="clients">
+        <div class="container">
+            <div class="clients-header">
+                <h2>📋 Клиенты</h2>
+                <div class="filters">
+                    <select id="statusFilter">
+                        <option value="all">Все статусы</option>
+                        <option value="Новый">Новый</option>
+                        <option value="В работе">В работе</option>
+                        <option value="Выполнен">Выполнен</option>
+                        <option value="Отменён">Отменён</option>
+                    </select>
+                    <input type="text" id="searchInput" placeholder="🔍 Поиск по имени или телефону...">
+                </div>
+            </div>
+            <div id="clientsGrid" class="clients-grid">
+                <!-- Карточки будут загружены через JavaScript -->
+                <div class="loading">⏳ Загрузка клиентов...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Модальное окно для редактирования -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" id="modalClose">&times;</span>
+            <h2 id="modalTitle">Редактирование клиента</h2>
+            <form id="editForm">
+                <input type="hidden" id="editRowIndex">
+                
+                <div class="form-group">
+                    <label>Имя</label>
+                    <input type="text" id="editName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Телефон</label>
+                    <div class="phone-group">
+                        <input type="tel" id="editPhone" readonly style="background: #f0f0f0;">
+                        <a href="#" id="callLink" class="btn-call" target="_blank">📞 Позвонить</a>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Статус</label>
+                    <select id="editStatus">
+                        <option value="Новый">Новый</option>
+                        <option value="В работе">В работе</option>
+                        <option value="Выполнен">Выполнен</option>
+                        <option value="Отменён">Отменён</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Комментарий</label>
+                    <textarea id="editComment" rows="3" placeholder="Добавьте комментарий к заказу..."></textarea>
+                </div>
+
+                <div class="form-group" style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <span>📅 Дата заявки: <span id="editDate">—</span></span>
+                </div>
+
+                <button type="submit" class="btn-save">💾 Сохранить изменения</button>
+                <div id="editStatusMessage" class="status-message"></div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>🌿 БЕРЁЗА ВЕНИК — CRM-панель для работы с клиентами</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
